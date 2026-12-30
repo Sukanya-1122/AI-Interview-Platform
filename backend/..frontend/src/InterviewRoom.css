@@ -1,0 +1,1019 @@
+
+/* =========================================
+   AI INTERVIEWER PRO - INTERVIEW ROOM
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.interview-room {
+  min-height: 100vh;
+  background: #0b1020;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.room-header {
+  min-height: 75px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #11182b;
+  border-bottom: 1px solid #26304a;
+}
+
+.room-brand {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.room-brand span {
+  display: inline-block;
+  background: #7565ed;
+  padding: 8px;
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+.room-status {
+  color: #b9c2d8;
+  font-size: 13px;
+}
+
+.interview-state-label {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: rgba(49, 196, 141, 0.12);
+  color: #6ee7b7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.interview-state-camera_paused .interview-state-label {
+  background: rgba(244, 179, 62, 0.16);
+  color: #f6c768;
+}
+
+.interview-state-resuming .interview-state-label {
+  background: rgba(117, 101, 237, 0.18);
+  color: #b5aaff;
+}
+
+.interview-state-ready .interview-state-label,
+.interview-state-completed .interview-state-label {
+  background: rgba(160, 171, 193, 0.14);
+  color: #c0c9da;
+}
+
+.status-dot,
+.avatar-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #31c48d;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.end-btn {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #e84b5b;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.end-btn:hover {
+  background: #ca3548;
+}
+
+.room-main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 35px 25px;
+}
+
+.room-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.room-title p {
+  color: #9b8cff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.room-title h1 {
+  margin: 10px 0;
+  font-size: 30px;
+}
+
+.room-title span {
+  color: #aab4ca;
+  font-size: 14px;
+}
+
+/* VIDEO GRID */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.video-card {
+  min-height: 380px;
+  background: #171f35;
+  border: 1px solid #2b3651;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 17px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #c8d0e1;
+}
+
+.speaking-indicator,
+.camera-indicator {
+  color: #a9b5ce;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.camera-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.camera-indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef5350;
+}
+
+.camera-indicator-active .camera-indicator-dot {
+  background: #31c48d;
+  box-shadow: 0 0 8px rgba(49, 196, 141, 0.4);
+}
+
+.camera-indicator-warning .camera-indicator-dot {
+  background: #f4b33e;
+}
+
+.camera-indicator-unavailable {
+  color: #ff8888;
+}
+
+/* =========================================
+   ALEXANDRA - FEMALE AVATAR
+========================================= */
+
+.avatar-placeholder,
+.candidate-placeholder {
+  flex: 1;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #35466e 0%,
+      #202c4c 55%,
+      #171f35 100%
+    );
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Avatar container */
+
+.female-avatar {
+  width: 220px;
+  height: 220px;
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+/* Background halo */
+
+.avatar-halo {
+  position: absolute;
+  width: 205px;
+  height: 205px;
+  top: 5px;
+  left: 7px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(160, 149, 255, 0.3),
+    rgba(117, 101, 237, 0.02) 72%
+  );
+  border: 1px solid rgba(177, 165, 255, 0.2);
+  z-index: 0;
+}
+
+/* Body */
+
+.avatar-body {
+  position: absolute;
+  width: 180px;
+  height: 105px;
+  bottom: 0;
+  left: 20px;
+  background: #e0b6a4;
+  border-radius: 85px 85px 15px 15px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.avatar-neck {
+  position: absolute;
+  top: -2px;
+  left: 74px;
+  width: 34px;
+  height: 45px;
+  background: #d99f8b;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+/* Professional blazer */
+
+.avatar-jacket {
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 78px;
+  background: #303b68;
+  border-radius: 45px 45px 0 0;
+  z-index: 2;
+}
+
+.jacket-left,
+.jacket-right {
+  position: absolute;
+  top: 0;
+  width: 65px;
+  height: 78px;
+  background: #53629b;
+}
+
+.jacket-left {
+  left: 30px;
+  clip-path: polygon(0 0, 100% 0, 65% 100%, 0 100%);
+}
+
+.jacket-right {
+  right: 30px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 35% 100%);
+}
+
+/* Hair behind face */
+
+.avatar-hair-back {
+  position: absolute;
+  top: 15px;
+  left: 55px;
+  width: 110px;
+  height: 155px;
+  background: linear-gradient(
+    90deg,
+    #211b2c,
+    #493044,
+    #211b2c
+  );
+  border-radius: 60px 60px 40px 40px;
+  z-index: 3;
+}
+
+/* Face */
+
+.avatar-face {
+  position: absolute;
+  top: 30px;
+  left: 73px;
+  width: 74px;
+  height: 100px;
+  background: linear-gradient(
+    110deg,
+    #f5cfb9,
+    #dca28d
+  );
+  border-radius: 38px 38px 32px 32px;
+  box-shadow: inset -5px -3px 10px rgba(100, 50, 50, 0.08);
+  z-index: 5;
+}
+
+/* Top hair */
+
+.avatar-hair-top {
+  position: absolute;
+  top: -8px;
+  left: -2px;
+  width: 78px;
+  height: 37px;
+  background: #352435;
+  border-radius: 50% 50% 35% 25%;
+  z-index: 4;
+}
+
+/* Side hair */
+
+.avatar-hair-side {
+  position: absolute;
+  top: 5px;
+  width: 17px;
+  height: 90px;
+  background: #352435;
+  z-index: 5;
+}
+
+.avatar-hair-side.left {
+  left: -5px;
+  border-radius: 90% 10% 50% 20%;
+}
+
+.avatar-hair-side.right {
+  right: -5px;
+  border-radius: 10% 90% 20% 50%;
+}
+
+/* Eyebrows */
+
+.avatar-eyebrows {
+  position: absolute;
+  top: 37px;
+  left: 13px;
+  width: 48px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 6;
+}
+
+.avatar-eyebrows span {
+  width: 15px;
+  height: 3px;
+  background: #493039;
+  border-radius: 50%;
+}
+
+/* Eyes */
+
+.avatar-eyes {
+  position: absolute;
+  top: 44px;
+  left: 13px;
+  width: 48px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 6;
+}
+
+.avatar-eyes span {
+  width: 12px;
+  height: 7px;
+  background: #ffffff;
+  border-radius: 50%;
+  position: relative;
+}
+
+.avatar-eyes span::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #382735;
+  border-radius: 50%;
+  left: 4px;
+  top: 1px;
+}
+
+/* Nose */
+
+.avatar-nose {
+  position: absolute;
+  top: 51px;
+  left: 34px;
+  width: 7px;
+  height: 14px;
+  border-right: 1px solid rgba(135, 75, 65, 0.4);
+  border-radius: 50%;
+  z-index: 6;
+}
+
+/* Mouth */
+
+.avatar-mouth {
+  position: absolute;
+  bottom: 18px;
+  left: 29px;
+  width: 17px;
+  height: 6px;
+  background: #a95466;
+  border-radius: 50% 50% 60% 60%;
+  z-index: 6;
+}
+
+/* Avatar information */
+
+.avatar-information {
+  position: relative;
+  z-index: 7;
+  margin-top: 0;
+}
+
+.avatar-information h2 {
+  font-size: 20px;
+  margin: 5px 0;
+  color: #ffffff;
+}
+
+.avatar-information p {
+  color: #c0c9e0;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.integration-label {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: rgba(49, 196, 141, 0.12);
+  color: #6ee7b7;
+  border: 1px solid rgba(49, 196, 141, 0.25);
+  font-size: 11px;
+}
+
+/* Video footer */
+
+.video-footer {
+  padding: 13px 17px;
+  background: #11182b;
+  font-size: 13px;
+  color: #c8d0e1;
+}
+
+/* =========================================
+   CANDIDATE CAMERA
+========================================= */
+
+.candidate-avatar {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: #33415f;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  font-weight: 700;
+}
+
+.candidate-placeholder h2 {
+  font-size: 18px;
+  margin: 18px 0 5px;
+}
+
+.candidate-placeholder p {
+  color: #aab4ca;
+  font-size: 13px;
+}
+
+.candidate-video {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  background: #080d1b;
+}
+
+.camera-error {
+  color: #ff7777;
+  font-size: 13px;
+  text-align: center;
+  padding: 10px;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+
+.camera-privacy-notice {
+  max-width: 800px;
+  margin: 18px auto 0;
+  padding: 15px 18px;
+  border: 1px solid #293652;
+  border-radius: 10px;
+  background: #111a2e;
+  color: #aab4ca;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.camera-privacy-notice strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #d4dbea;
+}
+
+.camera-privacy-notice p {
+  margin: 0;
+}
+
+.camera-privacy-notice small {
+  display: block;
+  margin-top: 5px;
+  color: #8794ad;
+}
+
+.face-reminder {
+  max-width: 650px;
+  margin: 16px auto 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(244, 179, 62, 0.35);
+  border-radius: 9px;
+  background: rgba(244, 179, 62, 0.1);
+  color: #f6d28b;
+  text-align: center;
+  font-size: 13px;
+}
+
+.face-reminder span {
+  margin-right: 8px;
+}
+
+.camera-warning-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 9, 18, 0.84);
+  backdrop-filter: blur(7px);
+}
+
+.camera-warning-panel {
+  width: min(100%, 510px);
+  padding: 32px;
+  border: 1px solid rgba(244, 179, 62, 0.45);
+  border-radius: 18px;
+  background: #171f35;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+.camera-warning-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 15px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(244, 179, 62, 0.16);
+  color: #f6c768;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.camera-warning-panel h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.camera-warning-panel > p {
+  margin: 12px 0 20px;
+  color: #b9c2d8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.camera-resume-btn,
+.camera-end-btn {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.camera-resume-btn {
+  border: 1px solid #7565ed;
+  background: #7565ed;
+  color: #fff;
+}
+
+.camera-resume-btn:hover:not(:disabled) {
+  background: #6555dc;
+}
+
+.camera-resume-btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.camera-end-btn {
+  margin-top: 10px;
+  border: 1px solid #45516c;
+  background: transparent;
+  color: #c4ccda;
+}
+
+.camera-end-btn:hover {
+  background: #202b45;
+}
+
+.camera-overlay-error {
+  margin: 12px 0 0 !important;
+  color: #ff8888 !important;
+  font-size: 12px !important;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   INTERVIEW PROGRESS
+========================================= */
+
+.question-panel {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 14px;
+  background: #171f35;
+  border: 1px solid #2b3651;
+}
+
+.question-tag {
+  color: #9b8cff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.question-panel h2 {
+  font-size: 21px;
+  margin: 12px 0;
+}
+
+.question-panel p {
+  color: #aab4ca;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.question-progress {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+  color: #aab4ca;
+  font-size: 13px;
+}
+
+.question-progress strong {
+  color: #ffffff;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  margin-top: 10px;
+  background: #303b57;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #8775ff;
+  border-radius: 10px;
+}
+
+/* =========================================
+   CONTROLS
+========================================= */
+
+.room-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.control-btn {
+  padding: 13px 22px;
+  border: 1px solid #35415e;
+  border-radius: 9px;
+  background: #202b45;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.control-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.control-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* =========================================
+   NOTES AND TRANSCRIPT
+========================================= */
+
+.room-note {
+  max-width: 650px;
+  margin: 25px auto 0;
+  padding: 16px 20px;
+  border: 1px solid #35415e;
+  border-radius: 10px;
+  background: #141d32;
+  color: #aab4ca;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.room-note strong {
+  display: block;
+  color: #f5bd64;
+  margin-bottom: 5px;
+}
+
+.room-note p {
+  margin: 0;
+}
+
+/* =========================================
+   END INTERVIEW MODAL
+========================================= */
+
+.confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.confirmation-box {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background: #171f35;
+  border: 1px solid #35415e;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.confirmation-box h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.confirmation-box p {
+  color: #aab4ca;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.confirmation-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cancel-btn,
+.confirm-btn {
+  padding: 11px 15px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: #303b57;
+  color: white;
+}
+
+.confirm-btn {
+  background: #e84b5b;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #405071;
+}
+
+.confirm-btn:hover {
+  background: #ca3548;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+  .room-header {
+    padding: 12px 15px;
+    gap: 10px;
+  }
+
+  .room-brand {
+    font-size: 16px;
+  }
+
+  .room-status {
+    display: none;
+  }
+
+  .end-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .room-main {
+    padding: 25px 15px;
+  }
+
+  .room-title h1 {
+    font-size: 23px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .video-card {
+    min-height: 340px;
+  }
+
+  .room-controls {
+    flex-wrap: wrap;
+  }
+
+  .confirmation-actions {
+    flex-direction: column;
+  }
+
+  .camera-warning-panel {
+    padding: 25px 20px;
+  }
+
+  .camera-warning-panel h2 {
+    font-size: 17px;
+  }
+
+  .cancel-btn,
+  .confirm-btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   ALEXANDRA SPEAKING ANIMATION
+========================================= */
+
+/* Speaking state */
+.ai-speaking .female-avatar {
+  animation: avatarSpeaking 1.8s ease-in-out infinite;
+}
+
+.ai-speaking .avatar-halo {
+  animation: speakingGlow 1.2s ease-in-out infinite;
+  border-color: rgba(177, 165, 255, 0.8);
+}
+
+/* Mouth movement */
+.ai-speaking .avatar-mouth {
+  animation: mouthMovement 0.22s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+/* Speaking indicator */
+.ai-speaking .speaking-indicator {
+  color: #6ee7b7;
+}
+
+.ai-speaking .avatar-status-dot {
+  animation: statusPulse 0.8s ease-in-out infinite;
+}
+
+/* Listening state */
+.ai-listening .avatar-halo {
+  animation: listeningGlow 2s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes mouthMovement {
+  0% {
+    height: 3px;
+    width: 14px;
+    border-radius: 50%;
+  }
+
+  100% {
+    height: 13px;
+    width: 12px;
+    border-radius: 40%;
+  }
+}
+
+@keyframes speakingGlow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 5px rgba(139, 124, 255, 0.2);
+  }
+
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 28px rgba(139, 124, 255, 0.7);
+  }
+}
+
+@keyframes avatarSpeaking {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(49, 196, 141, 0.5);
+  }
+
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 7px rgba(49, 196, 141, 0);
+  }
+}
+
+@keyframes listeningGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(49, 196, 141, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 18px rgba(49, 196, 141, 0.35);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ai-speaking .female-avatar,
+  .ai-speaking .avatar-halo,
+  .ai-speaking .avatar-mouth,
+  .ai-speaking .avatar-status-dot,
+  .ai-listening .avatar-halo {
+    animation: none;
+  }
+}
